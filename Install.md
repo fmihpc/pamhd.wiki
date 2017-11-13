@@ -35,7 +35,7 @@ make install
 ```
 
 ### Zoltan
-```
+```bash
 cd $HOME
 wget http://www.cs.sandia.gov/~kddevin/Zoltan_Distributions/zoltan_distrib_v3.83.tar.gz
 tar xf zoltan_distrib_v3.83.tar.gz 2> /dev/null
@@ -49,7 +49,7 @@ rm -rf zoltan-build Zoltan_v3.83
 ```
 
 ### Boost
-```
+```bash
 cd $HOME
 wget https://dl.bintray.com/boostorg/release/1.65.1/source/boost_1_65_1.tar.bz2
 tar xf boost_1_65_1.tar.bz2
