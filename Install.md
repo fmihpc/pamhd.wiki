@@ -62,8 +62,6 @@ cd ..
 rm -rf boost_1_65_1
 ```
 
-PAMHD (and DCCRG) require a few libraries that must be compiled. As the required libraries are the same for both PAMHD and DCCRG follow the instructions on the DCCRG wiki for installing the prerequisites. First download the packages as instructed at <https://github.com/fmihpc/dccrg/wiki/Install> then install the libraries into your home directory as instructed at <https://github.com/fmihpc/dccrg/wiki/Homedir>. If you're on a supercomputer instructions for it might be listed at the bottom of the [Install](https://gitorious.org/dccrg/pages/Install) page.
-
 # Installing PAMHD
 
 Download PAMHD and it's submodules:
