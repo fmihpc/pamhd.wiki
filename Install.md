@@ -52,7 +52,7 @@ rm -rf zoltan-build Zoltan-3.83
 ### Boost
 ```bash
 cd $HOME
-wget https://dl.bintray.com/boostorg/release/1.65.1/source/boost_1_65_1.tar.bz2
+wget https://boostorg.jfrog.io/artifactory/main/release/1.65.1/source/boost_1_65_1.tar.bz2
 tar xf boost_1_65_1.tar.bz2
 cd boost_1_65_1
 ./bootstrap.sh
