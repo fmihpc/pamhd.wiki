@@ -14,8 +14,9 @@ cd $HOME
 git clone https://github.com/beltoforion/muparserx.git
 cd muparserx
 mkdir -p obj bin
+cmake .
 make
-cp bin/libmuparserx.a $HOME/lib/
+cp libmuparserx.a $HOME/lib/
 cp parser/*.h $HOME/include/
 make clean
 cd ..
