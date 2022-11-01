@@ -38,15 +38,15 @@ make install
 ### Zoltan
 ```bash
 cd $HOME
-wget http://www.cs.sandia.gov/~kddevin/Zoltan_Distributions/zoltan_distrib_v3.83.tar.gz
+wget https://github.com/sandialabs/Zoltan/archive/refs/tags/v3.83.tar.gz -O zoltan_distrib_v3.83.tar.gz
 tar xf zoltan_distrib_v3.83.tar.gz 2> /dev/null
 mkdir zoltan-build
 cd zoltan-build
-../Zoltan_v3.8/configure --prefix=$HOME --enable-mpi --with-mpi-compilers --with-gnumake --with-id-type=ullong
+../Zoltan-3.83/configure --prefix=$HOME --enable-mpi --with-mpi-compilers --with-gnumake --with-id-type=ullong
 make
 make install
 cd ..
-rm -rf zoltan-build Zoltan_v3.83
+rm -rf zoltan-build Zoltan-3.83
 ```
 
 ### Boost
