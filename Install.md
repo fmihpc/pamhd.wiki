@@ -13,13 +13,13 @@ As many of the prerequisites are not available in package repositories these ins
 cd $HOME
 git clone https://github.com/beltoforion/muparserx.git
 cd muparserx
-mkdir -p obj bin
 cmake .
 make
+mkdir -p $HOME/lib
 cp libmuparserx.a $HOME/lib/
+mkdir -p $HOME/include
 cp parser/*.h $HOME/include/
 make clean
-cd ..
 ```
 
 ### Open MPI
@@ -27,9 +27,9 @@ Some versions of Open MPI are known not to work, check the README file in the ro
 
 ```bash
 cd $HOME
-wget http://www.open-mpi.org/software/ompi/v1.8/downloads/openmpi-1.8.2.tar.bz2
-tar xf openmpi-1.8.2.tar.bz2
-cd openmpi-1.8.2
+wget https://download.open-mpi.org/release/open-mpi/v4.1/openmpi-4.1.5.tar.bz2
+tar xf openmpi-4.1.5.tar.bz2
+cd openmpi-4.1.5
 ./configure --prefix=$HOME --enable-mpi-fortran=no
 make
 make install
@@ -38,29 +38,25 @@ make install
 ### Zoltan
 ```bash
 cd $HOME
-wget https://github.com/sandialabs/Zoltan/archive/refs/tags/v3.83.tar.gz -O zoltan_distrib_v3.83.tar.gz
-tar xf zoltan_distrib_v3.83.tar.gz 2> /dev/null
+wget https://github.com/sandialabs/Zoltan/archive/refs/tags/v3.901.tar.gz -O zoltan_distrib_v3.901.tar.gz
+tar xf zoltan_distrib_v3.901.tar.gz
 mkdir zoltan-build
 cd zoltan-build
-../Zoltan-3.83/configure --prefix=$HOME --enable-mpi --with-mpi-compilers --with-gnumake --with-id-type=ullong
+../Zoltan-3.901/configure --prefix=$HOME --enable-mpi --with-mpi-compilers --with-gnumake --with-id-type=ullong
 make
 make install
-cd ..
-rm -rf zoltan-build Zoltan-3.83
 ```
 
 ### Boost
 ```bash
 cd $HOME
-wget https://boostorg.jfrog.io/artifactory/main/release/1.65.1/source/boost_1_65_1.tar.bz2
-tar xf boost_1_65_1.tar.bz2
-cd boost_1_65_1
+wget https://boostorg.jfrog.io/artifactory/main/release/1.82.0/source/boost_1_82_0.tar.bz2
+tar xf boost_1_82_0.tar.bz2
+cd boost_1_82_0
 ./bootstrap.sh
-echo "using mpi ;" >> ./tools/build/src/user-config.jam
+echo "using mpi : mpic++ : <define>B2MPIJUSTUSEMPI ;" >> user-config.jam
 ./b2
 ./b2 --prefix=$HOME install
-cd ..
-rm -rf boost_1_65_1
 ```
 
 # Installing PAMHD
