@@ -42,7 +42,7 @@ wget https://github.com/sandialabs/Zoltan/archive/refs/tags/v3.901.tar.gz -O zol
 tar xf zoltan_distrib_v3.901.tar.gz
 mkdir zoltan-build
 cd zoltan-build
-../Zoltan-3.901/configure --prefix=$HOME --enable-mpi --with-mpi-compilers --with-gnumake --with-id-type=ullong
+CC=mpicc CXX=mpic++ ../Zoltan-3.901/configure --prefix=$HOME --enable-mpi --with-mpi-compilers --with-gnumake --with-id-type=ullong
 make
 make install
 ```
@@ -55,7 +55,7 @@ tar xf boost_1_82_0.tar.bz2
 cd boost_1_82_0
 ./bootstrap.sh
 echo "using mpi : mpic++ : <define>B2MPIJUSTUSEMPI ;" >> user-config.jam
-./b2
+./b2 --user-config=user-config.jam
 ./b2 --prefix=$HOME install
 ```
 
