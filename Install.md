@@ -54,6 +54,7 @@ wget https://boostorg.jfrog.io/artifactory/main/release/1.82.0/source/boost_1_82
 tar xf boost_1_82_0.tar.bz2
 cd boost_1_82_0
 ./bootstrap.sh
+echo "using gcc : $(mpic++ --version|head -1|cut -f3 -d\ ) : mpic++ ;" >> user-config.jam
 echo "using mpi : mpic++ : <define>B2MPIJUSTUSEMPI ;" >> user-config.jam
 ./b2 --user-config=user-config.jam
 ./b2 --prefix=$HOME install
