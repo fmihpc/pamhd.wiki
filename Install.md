@@ -57,7 +57,7 @@ cd boost_1_82_0
 echo "using gcc : $(mpic++ --version|head -1|cut -f3 -d\ ) : mpic++ ;" >> user-config.jam
 echo "using mpi : mpic++ : <define>B2MPIJUSTUSEMPI ;" >> user-config.jam
 ./b2 --user-config=user-config.jam
-./b2 --prefix=$HOME install
+./b2 --user-config=user-config.jam --prefix=$HOME install
 ```
 
 # Installing PAMHD
